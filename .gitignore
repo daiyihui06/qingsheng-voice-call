@@ -1,0 +1,18 @@
+node_modules/
+npm-debug.log*
+.env
+signaling/turn-config.json
+.DS_Store
+
+# 构建产物（APK 不进版本库，需要时可从标签重建）
+*.apk
+
+# 临时/测试产物
+smoke-repo/
+pipeline-smoke-run/
+_probe/
+pipeline.py
+
+# 联系人身份数据（服务端状态，绝不入库）
+data/
+contacts.json

@@ -1,0 +1,13 @@
+{
+  "appId": "bond.dainet.voice",
+  "appName": "轻声",
+  "webDir": "www",
+  "server": {
+    "url": "https://voice.example.com",
+    "androidScheme": "https",
+    "allowNavigation": ["voice.example.com"]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}

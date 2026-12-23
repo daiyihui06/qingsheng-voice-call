@@ -1,0 +1,16 @@
+{
+  "name": "voice-call-app",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Capacitor shell for voice.example.com",
+  "scripts": {
+    "cap": "cap"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  }
+}

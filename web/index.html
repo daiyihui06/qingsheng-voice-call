@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0e1116">
+  <title>轻声 · 语音通话</title>
+  <link rel="stylesheet" href="/styles.css?v=group4">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <div class="mark" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div>
+        <h1>轻声</h1>
+        <p class="tagline">语音通话 · 房间最多 4 人 · WebRTC 加密传输</p>
+      </div>
+    </header>
+
+    <section id="home-view" class="panel">
+      <section class="contacts" aria-labelledby="contacts-title">
+        <div class="section-head">
+          <h2 id="contacts-title">联系人</h2>
+          <div id="presence-status" class="presence-status" hidden>
+            <span id="presence-dot" class="dot" aria-hidden="true"></span>
+            <span id="presence-text">连接中…</span>
+            <button id="reconnect-btn" class="btn btn-ghost btn-small" type="button" hidden>重新连接</button>
+          </div>
+        </div>
+
+        <div id="contact-incoming" class="incoming-call contact-incoming" hidden>
+          <p class="label">来电</p>
+          <p id="contact-incoming-name" class="incoming-name"></p>
+          <p class="incoming-sub">正在呼叫你…接听前不会打开你的麦克风。</p>
+          <div class="incoming-actions">
+            <button id="contact-accept-btn" class="btn btn-primary" type="button">接听</button>
+            <button id="contact-reject-btn" class="btn btn-secondary" type="button">拒绝</button>
+          </div>
+        </div>
+
+        <div id="invite-panel" class="invite-panel" hidden>
+          <p id="invite-panel-text"></p>
+          <div class="incoming-actions">
+            <button id="invite-accept-btn" class="btn btn-primary" type="button">添加联系人</button>
+            <button id="invite-cancel-btn" class="btn btn-secondary" type="button">取消</button>
+          </div>
+        </div>
+
+        <div id="contact-setup" hidden>
+          <p class="lede">设个昵称就能加朋友、直接呼叫。不用手机号，也不用密码。</p>
+          <form id="nickname-form" class="nickname-form" autocomplete="off">
+            <label class="sr-only" for="nickname-input">昵称</label>
+            <input id="nickname-input" class="text-input" maxlength="32" placeholder="你的昵称" autocomplete="nickname">
+            <button id="nickname-submit" class="btn btn-primary" type="submit">开始使用</button>
+          </form>
+          <p class="fine-print">身份只保存在这台设备的浏览器里；清除浏览器数据或换设备，就要重新设置并重新加朋友。</p>
+        </div>
+
+        <div id="contact-main" hidden>
+          <div class="me-row">
+            <span id="my-avatar" class="avatar" aria-hidden="true"></span>
+            <div class="me-info">
+              <p class="me-label">我</p>
+              <p id="my-nickname" class="me-name"></p>
+            </div>
+            <button id="rename-btn" class="btn btn-ghost btn-small" type="button">改昵称</button>
+          </div>
+
+          <form id="rename-form" class="rename-form" autocomplete="off" hidden>
+            <label class="sr-only" for="rename-input">新昵称</label>
+            <input id="rename-input" class="text-input" maxlength="32" placeholder="新昵称">
+            <button id="rename-submit" class="btn btn-secondary" type="submit">保存</button>
+            <button id="rename-cancel" class="btn btn-ghost" type="button">取消</button>
+          </form>
+
+          <button id="invite-btn" class="btn btn-primary" type="button">邀请朋友</button>
+          <p class="fine-print">邀请链接 24 小时内只能使用一次，可以发到微信；朋友打开、设个昵称并确认，你们就互为联系人。</p>
+
+          <div id="invite-result" class="invite-result" hidden>
+            <label class="sr-only" for="invite-link">邀请链接</label>
+            <input id="invite-link" class="text-input invite-link" readonly>
+            <button id="copy-invite-btn" class="btn btn-secondary" type="button">复制</button>
+          </div>
+          <p id="invite-expiry" class="fine-print" hidden></p>
+
+          <ul id="contacts-list" class="contacts-list"></ul>
+          <p id="contacts-empty" class="contacts-empty">还没有联系人。点「邀请朋友」，把链接发给朋友就行。</p>
+        </div>
+
+        <p id="contacts-notice" class="notice notice-success" aria-live="polite" hidden></p>
+        <p id="contacts-error" class="notice notice-error" aria-live="polite" hidden></p>
+      </section>
+
+      <div class="divider"><span>房间码兜底</span></div>
+
+      <p class="lede lede-room">没加联系人时也能打：创建最多 4 人的房间，把房间码发给朋友；朋友申请后由房主批准加入。只传输语音。</p>
+
+      <div class="room-nickname">
+        <label for="room-nickname-input">房间昵称</label>
+        <input id="room-nickname-input" class="text-input" maxlength="48" placeholder="朋友" autocomplete="nickname">
+      </div>
+
+      <button id="create-btn" class="btn btn-secondary btn-block" type="button">
+        <span class="btn-icon" aria-hidden="true">+</span>
+        <span id="create-label">创建房间</span>
+      </button>
+
+      <div class="divider"><span>或加入已有房间</span></div>
+
+      <form id="join-form" class="join-form" autocomplete="off">
+        <label class="sr-only" for="room-input">房间码</label>
+        <input id="room-input" class="room-input" inputmode="text" autocapitalize="characters"
+               spellcheck="false" maxlength="6" placeholder="输入 6 位房间码">
+        <button class="btn btn-secondary" type="submit">加入</button>
+      </form>
+
+      <p id="home-error" class="notice notice-error" hidden></p>
+    </section>
+
+    <section id="room-view" class="panel" hidden>
+      <div class="status-row">
+        <span id="status-dot" class="dot" aria-hidden="true"></span>
+        <span id="status-text">准备中</span>
+      </div>
+
+      <div id="room-code-block" class="room-code-block">
+        <p id="room-label" class="label">房间码</p>
+        <p id="room-code" class="room-code">------</p>
+        <button id="copy-btn" class="btn btn-ghost btn-small" type="button">复制邀请链接</button>
+      </div>
+
+      <div id="remote-audio-wrap" class="voice-stage" aria-live="polite">
+        <div id="voice-orb" class="voice-orb" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <p id="room-hint" class="hint">正在等待对方加入…</p>
+      </div>
+
+      <div id="room-requests" class="room-requests" hidden>
+        <p class="label">加入申请</p>
+        <ul id="room-requests-list" class="room-requests-list"></ul>
+        <p class="fine-print">批准前，申请人听不到房间里的声音。</p>
+      </div>
+
+      <section id="room-members-block" class="room-members" hidden aria-labelledby="room-members-title">
+        <div class="room-members-head">
+          <h2 id="room-members-title">成员</h2>
+          <span id="room-members-count">0/4</span>
+        </div>
+        <ul id="room-members-list" class="room-members-list"></ul>
+      </section>
+
+      <div id="room-audio-container" hidden></div>
+
+      <div class="controls">
+        <button id="mute-btn" class="btn btn-round" type="button" aria-pressed="false">
+          <span class="ctl-icon" aria-hidden="true">MIC</span>
+          <span class="ctl-label">静音</span>
+        </button>
+        <button id="hangup-btn" class="btn btn-round btn-danger" type="button">
+          <span class="ctl-icon" aria-hidden="true">END</span>
+          <span id="hangup-label" class="ctl-label">挂断</span>
+        </button>
+      </div>
+
+      <p id="room-error" class="notice notice-error" hidden></p>
+    </section>
+
+    <footer class="footnote">
+      音频经 WebRTC 加密传输，服务器不处理音频；服务器只保存昵称、联系人关系、在线状态和临时房间名单。浏览器需 HTTPS 或 localhost 才能使用麦克风。页面被系统清理后不会常驻后台，重新打开即可恢复联系人。
+    </footer>
+  </main>
+
+  <audio id="remote-audio" autoplay playsinline></audio>
+  <script src="/vendor/peerjs.min.js"></script>
+  <script src="/app.js?v=group4"></script>
+</body>
+</html>
